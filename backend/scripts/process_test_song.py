@@ -30,7 +30,7 @@ def main() -> None:
     t0 = time.time()
     separator = build_separator(device=device)
     sep_result = separate_vocals(separator, INPUT_SONG, OUTPUT_DIR)
-    print(f"  done in {time.time() - t0:.1f}s -> {sep_result.vocals_path}")
+    print(f"  done in {time.time() - t0:.1f}s -> {sep_result.vocals_path}, {sep_result.instrumental_path}")
 
     print("\n[2/2] Extracting pitch curve from isolated vocals ...")
     t0 = time.time()

@@ -17,6 +17,7 @@ from demucs.api import Separator, save_audio
 @dataclass
 class SeparationResult:
     vocals_path: Path
+    instrumental_path: Path
     sample_rate: int
 
 
@@ -37,13 +38,24 @@ def build_separator(model: str = "htdemucs", device: str | None = None) -> Separ
 
 def separate_vocals(separator: Separator, input_path: Path, output_dir: Path) -> SeparationResult:
     """Run an already-loaded Demucs separator on `input_path`, writing the
-    isolated vocals stem to `output_dir`."""
+    isolated vocals stem and a summed instrumental (drums+bass+other) to
+    `output_dir`. The instrumental is what the frontend plays back as the
+    karaoke backing track; vocals are only used for pitch extraction.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
 
     _origin, stems = separator.separate_audio_file(input_path)
 
     vocals = stems["vocals"]
-    vocals_path = output_dir / f"{input_path.stem}_vocals.wav"
+    vocals_path = output_dir / "vocals.wav"
     save_audio(vocals, str(vocals_path), samplerate=separator.samplerate)
 
-    return SeparationResult(vocals_path=vocals_path, sample_rate=separator.samplerate)
+    instrumental = sum(tensor for name, tensor in stems.items() if name != "vocals")
+    instrumental_path = output_dir / "instrumental.wav"
+    save_audio(instrumental, str(instrumental_path), samplerate=separator.samplerate)
+
+    return SeparationResult(
+        vocals_path=vocals_path,
+        instrumental_path=instrumental_path,
+        sample_rate=separator.samplerate,
+    )
