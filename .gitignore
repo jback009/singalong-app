@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[oc]
+backend/.venv/
+
+# Node (frontend, once scaffolded)
+node_modules/
+dist/
+
+# Audio test fixtures and generated pipeline output — large binaries
+backend/test_audio/
+backend/output/
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json

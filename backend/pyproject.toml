@@ -1,0 +1,33 @@
+[project]
+name = "singalong-backend"
+version = "0.1.0"
+description = "Vocal separation + pitch extraction backend for karaoke pitch training"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch>=2.6",
+    "torchaudio>=2.6",
+    "demucs>=4.0.1",
+    "torchcrepe>=0.0.23",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "soundfile>=0.12",
+    "numpy>=1.26,<2.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.scripts]
+singalong-backend = "singalong_backend:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchaudio = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
